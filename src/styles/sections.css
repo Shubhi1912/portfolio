@@ -316,3 +316,12 @@
 .mobile-scene-toggle{position:absolute;bottom:385px;left:20px;z-index:2;border:1px solid var(--line);border-radius:99px;padding:12px 16px;background:var(--paper);font:500 10px var(--mono);cursor:pointer}
 @media(max-width:820px){.hero{min-height:100svh;padding-bottom:390px}.hero-mobile-art{background:var(--paper) url('../../public/images/creative-systems.svg') center bottom / 100% auto no-repeat}.hero-hud{height:250px;bottom:75px;pointer-events:none}.hero-hud .hud-card{display:none}.mobile-scene-toggle{bottom:335px;left:20px}}
 @media(prefers-reduced-motion:reduce){.project-render{transition:none}}
+
+/* Quiet ambient motion, with no animation on reduced-motion devices. */
+@media (prefers-reduced-motion:no-preference){
+ .project-tile .tile-open{transition:transform .35s var(--spring)}
+ .project-tile:hover .tile-open,.project-tile:focus-visible .tile-open{transform:rotate(12deg) scale(1.08)}
+ .hero-mobile-art{animation:studio-breathe 8s ease-in-out infinite alternate}
+ @keyframes studio-breathe{from{filter:brightness(1)}to{filter:brightness(1.08)}}
+ .toolkit-item:hover svg{transform:rotate(-8deg) scale(1.08);transition:transform .4s var(--spring)}
+}
