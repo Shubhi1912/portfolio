@@ -70,7 +70,7 @@ export function Work({ onOpen }) {
       </div>
       <div className="model-grid">
         {models.map((m, i) => (
-          <article className="model-card" key={m.type} data-reveal>
+          <article className="model-card" key={m.projectId} data-reveal>
             <div className="model-top"><span>0{i + 1} / {String(models.length).padStart(2, '0')}</span><span>BLENDER — 3D WORK</span></div>
             <DeferredModel model={m} index={i} />
             <div className="model-info"><h3>{m.label}</h3><p>{m.note}</p><button type="button" onClick={() => onOpen(projects.find((p) => p.id === m.projectId))}>VIEW CASE STUDY ↗</button></div>
@@ -104,9 +104,9 @@ export function Projects({ filter, setFilter, onOpen }) {
             <button className={`project-tile ac-${p.accent} tilt fx-track`} key={p.id} onClick={() => onOpen(p)} data-cursor="OPEN">
               <div className="tile-top"><span>{p.no} / {total}</span><span>{p.status}</span></div>
               <div className="tile-art">
-                <ProjectArt id={p.id} />
+                {p.image ? <img className="project-render" src={asset(p.image)} alt="" loading="lazy" decoding="async" /> : <ProjectArt id={p.id} />}
                 <span className="tile-mark">{p.mark}</span>
-                <span className="ph-badge glass">{p.modelUrl ? 'INTERACTIVE 3D' : 'PLACEHOLDER'}</span>
+                <span className="ph-badge glass">{p.image ? 'RENDER' : p.modelUrl ? 'INTERACTIVE 3D' : 'STUDY'}</span>
               </div>
               <div className="tile-bottom">
                 <div><span className="tile-category">{p.category}</span><h3>{p.title}</h3><p>{p.subtitle}</p></div>
