@@ -40,8 +40,9 @@ export function CasePage({ project, next, onBack, onOpen }) {
       </div>
 
       <div className="case-gallery">
+        {project.image && <figure className="case-render" data-clip><img src={`${import.meta.env.BASE_URL}images/${project.image}`} alt={`${project.title} — final render`} decoding="async" /><figcaption>FINAL RENDER / {project.title}</figcaption></figure>}
         {project.modelUrl && <figure className="case-model-panel" data-clip><div className="case-model-caption">INTERACTIVE MODEL · DRAG TO ROTATE · PINCH TO ZOOM</div><Suspense fallback={<div className="case-model-loading">PREPARING 3D VIEW</div>}><ModelViewer url={project.modelUrl} index={0} /></Suspense><figcaption>{project.title} — interactive 3D view</figcaption></figure>}
-        {!project.modelUrl && <><figure className={`g-main ac-${project.accent} tilt fx-track`} data-clip>
+        {!project.modelUrl && !project.image && <><figure className={`g-main ac-${project.accent} tilt fx-track`} data-clip>
           <ProjectArt id={project.id} large />
           <figcaption className="glass">PLACEHOLDER · REPLACE WITH A SCREENSHOT</figcaption>
         </figure>

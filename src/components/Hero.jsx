@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { SafeCanvas } from './SafeCanvas'
@@ -12,6 +12,14 @@ const fmt = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`
 export function Hero({ introDone, goTo }) {
   const section = useRef(null), hud = useRef(null), readout = useRef(null)
   const visible = useInView(section, '0px')
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 820px), (pointer: coarse)').matches)
+  const [sceneEnabled, setSceneEnabled] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 820px), (pointer: coarse)')
+    const update = () => setMobile(mq.matches)
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
 
   // Glass chips drift on different depth layers; the readout prints live pointer coordinates.
   useEffect(() => {
@@ -32,7 +40,7 @@ export function Hero({ introDone, goTo }) {
   return (
     <section className="hero" id="top" ref={section}>
       <div className="hero-stage" aria-hidden="true">
-        <SafeCanvas
+        {mobile && !sceneEnabled ? <div className="hero-mobile-art" /> : <SafeCanvas
           fallback={<div className="hero-fallback" />}
           frameloop={visible ? 'always' : 'never'}
           dpr={[1, 1.25]}
@@ -40,7 +48,7 @@ export function Hero({ introDone, goTo }) {
           gl={{ antialias: true, powerPreference: 'high-performance' }}
         >
           <HeroScene />
-        </SafeCanvas>
+        </SafeCanvas>}
       </div>
 
       <div className="shell hero-inner">
@@ -54,6 +62,7 @@ export function Hero({ introDone, goTo }) {
           </div>
         </div>
 
+        {mobile && !sceneEnabled && <button className="mobile-scene-toggle" onClick={() => setSceneEnabled(true)}>ACTIVATE 3D SCENE ↗</button>}
         <div className="hero-hud" ref={hud} aria-hidden="true">
           <span className="hud-chip glass c1">CODE</span>
           <span className="hud-chip glass c2">FORM</span>
