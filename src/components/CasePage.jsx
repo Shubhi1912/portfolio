@@ -52,3 +52,11 @@ export function CasePage({ project, next, onBack, onOpen }) {
       </div>}
 
 
+      {next && <button className={`case-next ac-${next.accent}`} onClick={() => onOpen(next)} data-cursor="NEXT">
+        <span>NEXT CASE FILE · {next.no}</span>
+        <strong>{next.title}</strong>
+        <ArrowUpRight size={28} />
+      </button>}
+    </section>
+  )
+}
